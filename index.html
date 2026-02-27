@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UPI Smart Deep Link</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body{
+            font-family: -apple-system, Arial, serif;
+            text-align:center;
+            margin-top:60px;
+        }
+        button{
+            width:300px;
+            padding:16px;
+            font-size:18px;
+            border:none;
+            border-radius:12px;
+            background:#007aff;
+            color:white;
+        }
+        p{
+            color:#555;
+        }
+    </style>
+</head>
+<body>
+
+<h2>UPI Payment Test</h2>
+<p>Сначала Paytm → потом UPI → потом Web fallback</p>
+
+<button onclick="startPayment()">Start Payment</button>
+
+<script>
+
+    function startPayment() {
+
+        const paytm =
+            "paytmmp://cash_wallet?pa=durgeshgeneral@indianbk&pn=W&am=302.99&cu=INR&tr=yGibM&tn=yGibM&tid=yGibM&featuretype=money_transfer";
+
+        const upi =
+            "upi://pay?pa=durgeshgeneral@indianbk&pn=W&am=302.99&cu=INR&tr=yGibM&tn=yGibM";
+
+        const fallback =
+            "https://paytm.com";
+
+        // попытка Paytm
+        window.location.href = paytm;
+
+        // fallback на UPI
+        setTimeout(function () {
+            window.location.href = upi;
+        }, 1200);
+
+        // fallback на web
+        setTimeout(function () {
+            window.location.href = fallback;
+        }, 2400);
+
+    }
+
+</script>
+
+</body>
+</html>
